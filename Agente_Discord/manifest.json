@@ -1,0 +1,13 @@
+{
+  "manifest_version": 3,
+  "name": "Analista Operacional Discord",
+  "version": "2.0",
+  "description": "Extrai mensagens e exibe análise crítica em Modal.",
+  "permissions": [
+    "activeTab",
+    "scripting"
+  ],
+  "action": {
+    "default_popup": "popup.html"
+  }
+}

@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <title>Jarvis | Hub Dashboard</title>
+    <style>
+        /* DESIGN SYSTEM PRO */
+        :root { 
+            --bg-main: #f1f5f9; --bg-card: #ffffff; --bg-sidebar: #0f172a; 
+            --text-main: #334155; --text-muted: #64748b; --border-color: #e2e8f0;
+            --primary: #EA1D2C; --accent: #3b82f6; 
+            
+            --c-r1: #2563eb; --c-r2: #16a34a; --c-r3: #9333ea; --c-r4: #ea580c; --c-r5: #dc2626; --c-rN: #94a3b8;
+        }
+        body.dark-mode { 
+            --bg-main: #0f172a; --bg-card: #1e293b; --bg-sidebar: #020617; 
+            --text-main: #f8fafc; --text-muted: #94a3b8; --border-color: #334155;
+        }
+        
+        body { font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; background: var(--bg-main); color: var(--text-main); margin: 0; display: flex; height: 100vh; overflow: hidden; transition: background 0.3s, color 0.3s; }
+        
+        /* SIDEBAR SLEEK */
+        .sidebar { width: 72px; background: var(--bg-sidebar); display: flex; flex-direction: column; align-items: center; padding: 24px 0; gap: 20px; box-shadow: 4px 0 15px rgba(0,0,0,0.1); z-index: 10; overflow-y: auto;}
+        .sidebar::-webkit-scrollbar { width: 0; }
+        .menu-btn { min-height: 44px; width: 44px; border-radius: 12px; background: rgba(255,255,255,0.1); color: #fff; display: flex; align-items: center; justify-content: center; font-size: 20px; cursor: pointer; transition: 0.2s; border: 1px solid transparent; flex-shrink: 0;}
+        .menu-btn:hover { background: var(--primary); transform: translateY(-2px); box-shadow: 0 4px 10px rgba(234, 29, 44, 0.4); }
+        .menu-btn svg { width: 22px; height: 22px; fill: currentColor; }
+
+        /* MAIN CONTENT */
+        .main-content { flex: 1; padding: 24px 32px; display: flex; flex-direction: column; overflow: hidden; }
+        .header { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 20px; }
+        .header h1 { margin: 0; font-size: 24px; font-weight: 900; letter-spacing: -0.5px; }
+        .status-badge { display: flex; align-items: center; gap: 8px; padding: 6px 12px; border-radius: 20px; font-weight: 800; font-size: 12px; border: 1px solid rgba(0,0,0,0.1); }
+
+        /* BOTÕES DE FILTRO (ABAS) */
+        .filtros-container { display: flex; gap: 8px; margin-top: 12px; }
+        .filter-btn { padding: 6px 16px; border-radius: 20px; border: 1px solid var(--border-color); background: var(--bg-card); color: var(--text-muted); font-size: 11px; font-weight: 800; cursor: pointer; transition: 0.2s; letter-spacing: 0.5px; }
+        .filter-btn:hover { border-color: var(--primary); color: var(--primary); }
+        .filter-btn.active { background: var(--primary); color: white; border-color: var(--primary); box-shadow: 0 2px 8px rgba(234,29,44,0.3); }
+
+        /* KANBAN BOARD */
+        .kanban-board { display: flex; gap: 20px; flex: 1; overflow-x: auto; padding-bottom: 10px; }
+        .column { flex: 1; min-width: 280px; background: var(--bg-main); border-radius: 12px; display: flex; flex-direction: column; overflow: hidden; }
+        
+        .col-header { padding: 16px; font-weight: 800; font-size: 13px; text-transform: uppercase; letter-spacing: 0.5px; color: white; display: flex; flex-direction: column; gap: 4px; box-shadow: 0 4px 6px rgba(0,0,0,0.05); border-radius: 12px; margin-bottom: 12px;}
+        .col-header span { font-size: 11px; font-weight: 600; opacity: 0.9; text-transform: none; }
+        
+        .col-r1 { background: linear-gradient(135deg, var(--c-r1), #1d4ed8); }
+        .col-r2 { background: linear-gradient(135deg, var(--c-r2), #15803d); }
+        .col-r3 { background: linear-gradient(135deg, var(--c-r3), #7e22ce); }
+        .col-r4 { background: linear-gradient(135deg, var(--c-r4), #c2410c); }
+        .col-r5 { background: linear-gradient(135deg, var(--c-r5), #b91c1c); }
+        .col-rN { background: linear-gradient(135deg, var(--c-rN), #64748b); }
+
+        .col-body { flex: 1; overflow-y: auto; display: flex; flex-direction: column; gap: 12px; padding: 4px; }
+
+        /* MODERN CARDS */
+        .order-card { background: var(--bg-card); border: 1px solid var(--border-color); border-radius: 10px; padding: 16px; box-shadow: 0 2px 4px rgba(0,0,0,0.02); position: relative; transition: 0.2s; display: flex; flex-direction: column; gap: 8px; }
+        .order-card:hover { transform: translateY(-2px); box-shadow: 0 8px 15px rgba(0,0,0,0.05); }
+        
+        .card-r1 { border-left: 4px solid var(--c-r1); } .card-r2 { border-left: 4px solid var(--c-r2); } .card-r3 { border-left: 4px solid var(--c-r3); } .card-r4 { border-left: 4px solid var(--c-r4); } .card-r5 { border-left: 4px solid var(--c-r5); } .card-rN { border-left: 4px solid var(--c-rN); }
+
+        .card-header { display: flex; justify-content: space-between; align-items: center; }
+        .order-id { font-size: 18px; font-weight: 900; color: var(--text-main); }
+        .order-rest { font-weight: 600; font-size: 14px; color: var(--text-muted); line-height: 1.3;}
+        
+        /* SLA TIMERS (TRM15) */
+        .badge-timer { display: inline-flex; align-items: center; gap: 6px; padding: 6px 10px; border-radius: 6px; font-size: 12px; font-weight: 800; }
+        .timer-ok { background: #fef9c3; color: #b45309; border: 1px solid #fde047; }
+        .timer-danger { background: #fef2f2; color: #dc2626; border: 1px solid #fca5a5; animation: pulseRed 1.5s infinite; }
+        
+        .status-hub { display: inline-flex; align-items: center; gap: 4px; font-size: 12px; font-weight: bold; color: #16a34a; background: #dcfce7; padding: 4px 8px; border-radius: 4px; width: fit-content;}
+        
+        .dup-alert { border: 2px solid #ef4444 !important; background: #fef2f2 !important; }
+        .critico-alert { background: #fee2e2; color: #b91c1c; padding: 6px 8px; border-radius: 6px; font-weight: bold; font-size: 11px; display: flex; align-items: center; gap: 5px; border: 1px dashed #fca5a5; }
+
+        /* MODAIS GLASSMORPHISM */
+        .overlay { position: fixed; inset: 0; background: rgba(15, 23, 42, 0.7); backdrop-filter: blur(5px); z-index: 999; display: none; align-items: center; justify-content: center; opacity: 0; transition: opacity 0.2s; }
+        .overlay.open { display: flex; opacity: 1; }
+        .modal { width: 500px; max-height: 85vh; background: var(--bg-card); border-radius: 16px; display: flex; flex-direction: column; overflow: hidden; border: 1px solid var(--border-color); box-shadow: 0 25px 50px -12px rgba(0,0,0,0.25); transform: scale(0.95); transition: 0.2s; }
+        .overlay.open .modal { transform: scale(1); }
+        .modal.large { width: 700px; }
+        
+        .modal-header { padding: 20px 24px; font-weight: 800; font-size: 18px; border-bottom: 1px solid var(--border-color); display: flex; justify-content: space-between; align-items: center; background: var(--bg-main); }
+        .modal-close { cursor: pointer; color: var(--text-muted); font-size: 24px; line-height: 1; transition: 0.2s; }
+        .modal-close:hover { color: var(--primary); }
+        .modal-body { padding: 24px; overflow-y: auto; flex: 1; }
+        
+        .input-group { margin-bottom: 16px; }
+        .input-group label { display: block; font-size: 12px; font-weight: 700; margin-bottom: 6px; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.5px;}
+        input, textarea { width: 100%; box-sizing: border-box; padding: 12px 14px; border-radius: 8px; border: 1px solid var(--border-color); background: var(--bg-main); color: var(--text-main); font-family: inherit; font-size: 14px; transition: 0.2s; outline: none;}
+        input:focus, textarea:focus { border-color: var(--accent); box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1); }
+        button.btn-primary { width: 100%; padding: 14px; background: var(--primary); color: white; border: none; border-radius: 8px; font-weight: bold; font-size: 14px; cursor: pointer; transition: 0.2s; box-shadow: 0 4px 6px rgba(234, 29, 44, 0.2); }
+        button.btn-primary:hover { background: #c81622; transform: translateY(-1px); box-shadow: 0 6px 12px rgba(234, 29, 44, 0.3); }
+        
+        .tags-container { display: flex; flex-wrap: wrap; gap: 8px; padding: 12px; border: 1px solid var(--border-color); border-radius: 8px; background: var(--bg-main); min-height: 50px; max-height: 120px; overflow-y: auto; margin-bottom: 8px; }
+        .tag { background: var(--bg-card); color: var(--text-main); padding: 6px 12px; border-radius: 20px; font-size: 12px; border: 1px solid var(--border-color); display: flex; align-items: center; gap: 6px; font-weight: 600; box-shadow: 0 1px 2px rgba(0,0,0,0.05);}
+        .tag-close { cursor: pointer; color: var(--primary); font-weight: bold; width: 18px; height: 18px; display: flex; align-items: center; justify-content: center; border-radius: 50%; transition: 0.2s; }
+        .tag-close:hover { background: #fee2e2; }
+
+        /* --- CHAT MODERNO --- */
+        .chat-container { display: flex; flex-direction: column; gap: 16px; padding-right: 8px; }
+        .msg { padding: 14px 18px; border-radius: 20px; font-size: 14px; line-height: 1.6; max-width: 85%; word-wrap: break-word; box-shadow: 0 2px 5px rgba(0,0,0,0.05); }
+        .msg.bot { background: var(--bg-main); color: var(--text-main); align-self: flex-start; border-bottom-left-radius: 4px; border: 1px solid var(--border-color); }
+        .msg.user { background: var(--primary); color: white; align-self: flex-end; border-bottom-right-radius: 4px; }
+        .msg a { color: var(--accent); text-decoration: none; font-weight: 700; }
+        .msg a:hover { text-decoration: underline; }
+        .msg.user a { color: #fff; text-decoration: underline; }
+        body.dark-mode .msg.bot { background: var(--bg-sidebar); border-color: var(--border-color); }
+
+        @keyframes pulseRed { 0% { opacity: 1; } 50% { opacity: 0.6; } 100% { opacity: 1; } }
+    </style>
+</head>
+<body>
+
+    <div class="sidebar">
+        <div class="menu-btn" id="btn-rotas" title="Responsáveis das Rotas">
+            <svg viewBox="0 0 24 24"><path d="M13.5 5.5c1.1 0 2-.9 2-2s-.9-2-2-2-2 .9-2 2 .9 2 2 2zM9.8 8.9L7 23h2.1l1.8-8 2.1 2v6h2v-7.5l-2.1-2 .6-3C14.8 12 16.8 13 19 13v-2c-1.9 0-3.5-1-4.3-2.4l-1-1.6c-.4-.6-1-1-1.7-1-.3 0-.5.1-.8.1L6 8.3V13h2V9.6l1.8-.7"></path></svg>
+        </div>
+        <div class="menu-btn" id="btn-lojas" title="Mapeamento de Lojas">
+            <svg viewBox="0 0 24 24"><path d="M3 13h2v-2H3v2zm0 4h2v-2H3v2zm0-8h2V7H3v2zm4 4h14v-2H7v2zm0 4h14v-2H7v2zM7 7v2h14V7H7z"></path></svg>
+        </div>
+        <div class="menu-btn" id="btn-intervalos" title="Controle de Intervalos">
+            <svg viewBox="0 0 24 24"><path d="M20 3H4v10c0 2.21 1.79 4 4 4h6c2.21 0 4-1.79 4-4v-3h2c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm0 5h-2V5h2v3zM4 19h16v2H4z"/></svg>
+        </div>
+        <div class="menu-btn" id="btn-criticos" title="Entregadores Críticos">
+            <svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-2h2v2zm0-4h-2V7h2v6z"/></svg>
+        </div>
+        <div class="menu-btn" id="btn-vigiados" title="Restaurantes Vigiados (Notificar ao sair)">
+            <svg viewBox="0 0 24 24"><path d="M12 22c1.1 0 2-.9 2-2h-4c0 1.1.9 2 2 2zm6-6v-5c0-3.07-1.63-5.64-4.5-6.32V4c0-.83-.67-1.5-1.5-1.5s-1.5.67-1.5 1.5v.68C7.64 5.36 6 7.92 6 11v5l-2 2v1h16v-1l-2-2zm-2 1H8v-6c0-2.48 1.51-4.5 4-4.5s4 2.02 4 4.5v6z"/></svg>
+        </div>
+        <div class="menu-btn" id="btn-chat" title="Chat Jarvis IA">
+            <svg viewBox="0 0 24 24"><path d="M20 2H4c-1.1 0-2 .9-2 2v18l4-4h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2z"/></svg>
+        </div>
+        <div class="menu-btn" id="btn-cfg" title="Configurações API">
+            <svg viewBox="0 0 24 24"><path d="M19.14,12.94c0.04-0.3,0.06-0.61,0.06-0.94c0-0.32-0.02-0.64-0.06-0.94l2.03-1.58c0.18-0.14,0.23-0.41,0.12-0.61 l-1.92-3.32c-0.12-0.22-0.37-0.29-0.59-0.22l-2.39,0.96c-0.5-0.38-1.03-0.7-1.62-0.94L14.4,2.81c-0.04-0.24-0.24-0.41-0.48-0.41 h-3.84c-0.24,0-0.43,0.17-0.47,0.41L9.25,5.35C8.66,5.59,8.12,5.92,7.63,6.29L5.24,5.33c-0.22-0.08-0.47,0-0.59,0.22L2.73,8.87 C2.62,9.08,2.66,9.34,2.86,9.48l2.03,1.58C4.84,11.36,4.8,11.69,4.8,12s0.02,0.64,0.06,0.94l-2.03,1.58 c-0.18,0.14-0.23,0.41-0.12,0.61l1.92,3.32c0.12,0.22,0.37,0.29,0.59,0.22l2.39-0.96c0.5,0.38,1.03,0.7,1.62,0.94l0.36,2.54 c0.05,0.24,0.24,0.41,0.48,0.41h3.84c0.24,0,0.43-0.17,0.47-0.41l0.36-2.54c0.59-0.24,1.13-0.56,1.62-0.94l2.39,0.96 c0.22,0.08,0.47,0,0.59-0.22l1.92-3.32c0.12-0.22,0.07-0.49-0.12-0.61L19.14,12.94z M12,15.6c-1.98,0-3.6-1.62-3.6-3.6 s1.62-3.6,3.6-3.6s3.6,1.62,3.6,3.6S13.98,15.6,12,15.6z"></path></svg>
+        </div>
+        <div style="flex:1"></div>
+        <div class="menu-btn" id="btn-theme" title="Modo Noturno">
+            <svg viewBox="0 0 24 24"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>
+        </div>
+    </div>
+
+    <div class="main-content">
+        <div class="header">
+            <div>
+                <h1>Jarvis Operations</h1>
+                <div style="display: flex; gap: 8px; margin-top: 12px; align-items: center; flex-wrap: wrap;">
+                    <div class="status-badge" style="color: #334155; background: #f8fafc;" id="contador-total">📦 TOTAL NA TELA: 0</div>
+                    <div class="status-badge" style="color: #b45309; background: #fef9c3;" id="contador-preparo">⏳ PEDIDO PARA SER COLETADO: 0</div>
+                    <div class="status-badge" id="badge-demanda">🟢 DEMANDA ESTÁVEL</div>
+                    <div class="status-badge" id="alerta-l2" style="display: none;"></div>
+                    <div class="status-badge" id="alerta-l3" style="display: none;"></div>
+                    <div class="status-badge" id="alerta-kfc" style="display: none;"></div>
+                </div>
+                
+                <div class="filtros-container">
+                    <button class="filter-btn active" data-filter="TODOS">TODOS AS DEMANDAS</button>
+                    <button class="filter-btn" data-filter="COLETAR">PEDIDO PARA COLETAR</button>
+                    <button class="filter-btn" data-filter="RUA">PEDIDOS COLETADO PELO MENSAGEIRO</button>
+                    <button class="filter-btn" data-filter="HUB">PEDIDOS ENTREGUE NO HUB</button>
+                </div>
+            </div>
+            
+            <div style="display:flex; flex-direction:column; align-items:flex-end; gap:5px;">
+                <div class="status-badge" id="status-conexao" style="color:#16a34a; background:#dcfce7;"><span style="width:8px;height:8px;background:#16a34a;border-radius:50%;display:inline-block;"></span> Aguardando iFood...</div>
+            </div>
+        </div>
+        
+        <div class="kanban-board">
+            <div class="column"><div class="col-header col-r1" id="titulo-r1">ROTA 1</div><div class="col-body" id="col-rota-1"></div></div>
+            <div class="column"><div class="col-header col-r2" id="titulo-r2">ROTA 2</div><div class="col-body" id="col-rota-2"></div></div>
+            <div class="column"><div class="col-header col-r3" id="titulo-r3">ROTA 3 (Apoio)</div><div class="col-body" id="col-rota-3"></div></div>
+            <div class="column"><div class="col-header col-r4" id="titulo-r4">ROTA 4</div><div class="col-body" id="col-rota-4"></div></div>
+            <div class="column"><div class="col-header col-r5" id="titulo-r5">ROTA 5</div><div class="col-body" id="col-rota-5"></div></div>
+            <div class="column" style="min-width: 220px;"><div class="col-header col-rN" id="titulo-rN">S/ Rota / Retirados</div><div class="col-body" id="col-rota-N"></div></div>
+        </div>
+    </div>
+
+    <div class="overlay" id="modal-rotas"><div class="modal"><div class="modal-header"><span>🚶 Responsáveis das Rotas</span><span class="modal-close">✕</span></div><div class="modal-body">
+        <div class="input-group"><label style="color:var(--c-r1)">ROTA 1 (L2)</label><input type="text" id="inp-r1"></div>
+        <div class="input-group"><label style="color:var(--c-r2)">ROTA 2 (L2)</label><input type="text" id="inp-r2"></div>
+        <div class="input-group"><label style="color:var(--c-r3)">ROTA 3 (Apoio L1/L2)</label><input type="text" id="inp-r3"></div>
+        <div class="input-group"><label style="color:var(--c-r4)">ROTA 4 (L3 Outback)</label><input type="text" id="inp-r4"></div>
+        <div class="input-group"><label style="color:var(--c-r5)">ROTA 5 (L3 Madero)</label><input type="text" id="inp-r5"></div>
+        <button class="btn-primary" id="salvar-rotas">Salvar Alterações</button>
+    </div></div></div>
+
+    <div class="overlay" id="modal-lojas"><div class="modal large"><div class="modal-header"><span>🏬 Mapeamento de Lojas</span><span class="modal-close">✕</span></div><div class="modal-body">
+        <div class="input-group"><label style="color:var(--c-r1)">ROTA 1</label><div class="tags-container" id="tags-r1"></div><input type="text" id="add-tag-1" placeholder="+ Digite e aperte Enter"></div>
+        <div class="input-group"><label style="color:var(--c-r2)">ROTA 2</label><div class="tags-container" id="tags-r2"></div><input type="text" id="add-tag-2" placeholder="+ Digite e aperte Enter"></div>
+        <div class="input-group"><label style="color:var(--c-r3)">ROTA 3</label><div class="tags-container" id="tags-r3"></div><input type="text" id="add-tag-3" placeholder="+ Digite e aperte Enter"></div>
+        <div class="input-group"><label style="color:var(--c-r4)">ROTA 4</label><div class="tags-container" id="tags-r4"></div><input type="text" id="add-tag-4" placeholder="+ Digite e aperte Enter"></div>
+        <div class="input-group"><label style="color:var(--c-r5)">ROTA 5</label><div class="tags-container" id="tags-r5"></div><input type="text" id="add-tag-5" placeholder="+ Digite e aperte Enter"></div>
+        <div style="display:flex; gap:10px;"><button class="btn-primary" style="background:var(--text-muted);" id="reset-lojas">Restaurar Padrão</button><button class="btn-primary" id="salvar-lojas">Salvar Lojas</button></div>
+    </div></div></div>
+
+    <div class="overlay" id="modal-intervalos"><div class="modal"><div class="modal-header"><span>☕ Agendamento de Intervalos</span><span class="modal-close">✕</span></div><div class="modal-body">
+        <div style="display:flex; gap:10px; margin-bottom: 20px;"><input type="text" id="int-nome" placeholder="Nome..." style="flex:2"><input type="time" id="int-hora" style="flex:1"><button class="btn-primary" id="add-int" style="margin:0; width:auto;">Add</button></div>
+        <div id="lista-intervalos" style="display:flex; flex-direction:column; gap:8px;"></div>
+    </div></div></div>
+
+    <div class="overlay" id="modal-criticos"><div class="modal"><div class="modal-header"><span>🚨 Entregadores Críticos</span><span class="modal-close">✕</span></div><div class="modal-body">
+        <div style="display:flex; gap:10px; margin-bottom: 20px;"><input type="text" id="crit-nome" placeholder="Nome exato..." style="flex:2"><button class="btn-primary" id="add-crit" style="margin:0; width:auto;">Add</button></div>
+        <div id="lista-criticos" style="display:flex; flex-direction:column; gap:8px;"></div>
+    </div></div></div>
+
+    <div class="overlay" id="modal-vigiados"><div class="modal"><div class="modal-header"><span>🔔 Restaurantes Vigiados</span><span class="modal-close">✕</span></div><div class="modal-body">
+        <p style="font-size:13px; color:var(--text-muted); margin-top:0;">Receba um alerta (bipe) sempre que um novo pedido destes restaurantes aparecer na tela.</p>
+        <div style="display:flex; gap:10px; margin-bottom: 20px;"><input type="text" id="vigiado-nome" placeholder="Nome do Restaurante..." style="flex:2"><button class="btn-primary" id="add-vigiado" style="margin:0; width:auto;">Add</button></div>
+        <div id="lista-vigiados" style="display:flex; flex-direction:column; gap:8px;"></div>
+    </div></div></div>
+
+    <div class="overlay" id="modal-chat">
+        <div class="modal large">
+            <div class="modal-header"><span>💬 Jarvis IA</span><span class="modal-close">✕</span></div>
+            <div class="modal-body" style="display:flex; flex-direction:column; height:600px;">
+                <div id="chat-history" class="chat-container" style="flex:1; overflow-y:auto; margin-bottom:15px;">
+                    <div class="msg bot">Olá! Como posso ajudar na sua operação hoje?</div>
+                </div>
+                <div style="display:flex; gap:10px; border-top: 1px solid var(--border-color); padding-top: 15px;">
+                    <input type="text" id="chat-input" placeholder="Pergunte algo ao Jarvis..." style="border-radius: 24px; padding: 14px 20px;">
+                    <button class="btn-primary" id="chat-send" style="margin:0; width:auto; border-radius: 24px; padding: 14px 28px;">Enviar</button>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <div class="overlay" id="modal-cfg"><div class="modal"><div class="modal-header"><span>⚙️ Configuração IA</span><span class="modal-close">✕</span></div><div class="modal-body">
+        <div class="input-group"><label>API Key (Groq)</label><input type="password" id="cfg-key"></div>
+        <div class="input-group"><label>Prompt do Sistema</label><textarea id="cfg-prompt" rows="8"></textarea></div>
+        <button class="btn-primary" id="salvar-cfg">Salvar</button>
+    </div></div></div>
+
+    <div class="overlay" id="alerta-intervalo-tela" style="z-index: 99999;"><div class="modal" style="text-align:center; padding-bottom: 20px;"><div class="modal-header" style="background:#b45309; color:white; justify-content:center;"><span>☕ HORA DA PAUSA!</span></div><div class="modal-body">
+        <h1 style="color:#b45309; margin-top:10px; font-size: 32px;" id="alerta-int-nome">NOME</h1><p style="font-size:16px; font-weight:500;">Libere o colaborador para o intervalo.</p><button class="btn-primary" id="btn-ciente-int" style="background:#b45309; margin-top:20px;">Estou Ciente</button>
+    </div></div></div>
+
+    <script src="painel.js"></script>
+</body>
+</html>

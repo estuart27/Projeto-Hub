@@ -1,0 +1,14 @@
+{
+  "manifest_version": 3,
+  "name": "Assistente de Mensagem Formal",
+  "version": "1.0",
+  "description": "Lê o contexto do ecrã e elabora respostas formais e profissionais.",
+  "permissions": [
+    "activeTab",
+    "storage"
+  ],
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "Criar Mensagem Formal"
+  }
+}

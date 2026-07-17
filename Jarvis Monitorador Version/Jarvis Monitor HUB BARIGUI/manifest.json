@@ -1,0 +1,40 @@
+{
+  "manifest_version": 3,
+  "name": "Jarvis Operations IA - Dashboard",
+  "version": "9.0",
+  "description": "Painel Autônomo de Gestão Logística e Rotas",
+  "action": {
+    "default_title": "Abrir Painel Jarvis"
+  },
+  "background": {
+    "service_worker": "background.js"
+  },
+  "permissions": [
+    "storage",
+    "tabs",
+    "scripting"
+  ],
+  "host_permissions": [
+    "https://jarvis.ifoodcorp.com.br/*",
+    "https://api.groq.com/*",
+    "https://api.telegram.org/*"
+    
+  ],
+  "content_scripts": [
+    {
+      "matches": ["https://jarvis.ifoodcorp.com.br/*"],
+      "js": ["content.js"]
+    }
+  ],
+  "web_accessible_resources": [
+    {
+      "resources": [
+        "injected.js",
+        "painel.html",
+        "som-alerta.mp3",
+        "prompt.txt"
+      ],
+      "matches": ["*://*/*"]
+    }
+  ]
+}

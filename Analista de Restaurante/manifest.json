@@ -1,0 +1,16 @@
+{
+  "manifest_version": 3,
+  "name": "Conferência Jarvis",
+  "version": "1.0",
+  "description": "Automatiza a verificação de áreas de coleta no Jarvis.",
+  "action": {
+    "default_popup": "popup.html"
+  },
+  "permissions": [
+    "activeTab",
+    "scripting"
+  ],
+  "host_permissions": [
+    "<all_urls>"
+  ]
+}

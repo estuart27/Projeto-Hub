@@ -1,0 +1,29 @@
+{
+  "manifest_version": 3,
+  "name": "Jarvis Monitor HUB",
+  "version": "2.0",
+  "description": "Alerta inteligente de pedidos, Clima e Tracking Operacional",
+  "permissions": [
+    "storage",
+    "tabs",
+    "scripting"
+  ],
+  "host_permissions": [
+    "https://jarvis.ifoodcorp.com.br/*"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": ["https://jarvis.ifoodcorp.com.br/*"],
+      "js": ["content.js", "chat.js", "telegram.js", "modalPedido.js", "jarvisStatsTracker.js"] 
+    }
+  ],
+  "web_accessible_resources": [
+    {
+      "resources": ["som-normal.mp3", "som-naturela.mp3", "som-alerta.mp3", "injected.js", "dashboard.html","umminuto.mp3"],
+      "matches": ["*://*/*"]
+    }
+  ]
+}

@@ -1,0 +1,10 @@
+{
+  "manifest_version": 3,
+  "name": "Preenchedor Automático",
+  "version": "1.0",
+  "description": "Preenche o formulário lendo o Ctrl+C e calculando a data.",
+  "permissions": ["activeTab", "scripting", "clipboardRead"],
+  "action": {
+    "default_popup": "popup.html"
+  }
+}

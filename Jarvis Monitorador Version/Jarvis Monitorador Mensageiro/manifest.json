@@ -1,0 +1,13 @@
+{
+  "manifest_version": 3,
+  "name": "Cronômetro Minhas Coletas - Hub",
+  "version": "1.0",
+  "description": "Cronômetro de 5 minutos com alerta sonoro para pedidos coletados.",
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"], 
+      "js": ["content.js"]
+    }
+  ],
+  "permissions": ["storage"]
+}

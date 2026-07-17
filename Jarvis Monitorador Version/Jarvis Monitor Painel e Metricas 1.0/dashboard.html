@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <title>Jarvis Operational Dashboard</title>
+    <style>
+        body { font-family: 'Segoe UI', sans-serif; background: #0f172a; margin: 0; padding: 25px; color: #f8fafc; }
+        .container { max-width: 1200px; margin: auto; }
+        .header { display: flex; justify-content: space-between; align-items: center; background: linear-gradient(135deg, #1e293b, #334155); padding: 20px 30px; border-radius: 16px; box-shadow: 0 10px 25px rgba(0,0,0,0.3); border: 1px solid #475569; }
+        h1 { margin: 0; font-size: 26px; letter-spacing: 0.5px; }
+        
+        .kpi-row { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 20px; margin-top: 25px; }
+        .kpi-card { background: #1e293b; padding: 20px; border-radius: 16px; border: 1px solid #475569; display: flex; align-items: center; gap: 15px; }
+        .kpi-icon { font-size: 32px; background: rgba(255,255,255,0.05); padding: 15px; border-radius: 12px; }
+        .kpi-info span { display: block; font-size: 12px; color: #94a3b8; font-weight: bold; text-transform: uppercase; margin-bottom: 5px; }
+        .kpi-info strong { display: block; font-size: 24px; color: #fff; }
+
+        .analytics-row { display: grid; grid-template-columns: 1fr 1fr; gap: 25px; margin-top: 25px; }
+        .chart-box { background: #1e293b; padding: 25px; border-radius: 16px; border: 1px solid #475569; display: flex; flex-direction: column; align-items: center; justify-content: center; min-height: 280px; }
+        .counter-digital { font-size: 48px; font-weight: 800; color: #ffc72c; text-shadow: 0 4px 10px rgba(255, 199, 44, 0.2); margin: 10px 0; }
+        
+        .grid-tables { display: grid; grid-template-columns: 1.2fr 1fr 1fr; gap: 25px; margin-top: 25px; }
+        .card { background: #1e293b; padding: 20px; border-radius: 16px; border: 1px solid #475569; height: 400px; overflow-y: auto; }
+        .card h2 { margin-top: 0; font-size: 16px; border-bottom: 1px solid #475569; padding-bottom: 12px; color: #94a3b8; display: flex; justify-content: space-between; }
+        
+        .timer-badge { display: inline-block; padding: 4px 10px; border-radius: 20px; font-weight: bold; font-size: 13px; }
+        .ok { background: rgba(34, 197, 94, 0.15); color: #4ade80; border: 1px solid #22c55e; }
+        .alert { background: rgba(239, 68, 68, 0.15); color: #f87171; border: 1px solid #ef4444; animation: pulseRed 2s infinite; }
+        .wait { background: rgba(245, 158, 11, 0.15); color: #fbbf24; border: 1px solid #f59e0b; }
+
+        table { width: 100%; border-collapse: collapse; margin-top: 5px; font-size: 13px; }
+        th, td { text-align: left; padding: 10px 8px; border-bottom: 1px solid #334155; }
+        th { color: #64748b; font-size: 11px; text-transform: uppercase; letter-spacing: 0.5px; }
+        td { color: #e2e8f0; }
+        
+        @keyframes pulseRed { 0% { opacity: 1; } 50% { opacity: 0.6; } 100% { opacity: 1; } }
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-thumb { background: #475569; border-radius: 10px; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <div>
+                <h1>🦅 Jarvis Central Intelligence Dashboard</h1>
+                <span style="color: #94a3b8; font-size: 13px;">Monitoramento Logístico em Tempo Real</span>
+            </div>
+            <div id="data-hoje" style="font-size: 16px; color: #ffc72c; font-weight: 600; background: rgba(255,199,44,0.1); padding: 6px 16px; border-radius: 20px; border: 1px solid rgba(255,199,44,0.3)"></div>
+        </div>
+
+        <div class="kpi-row">
+            <div class="kpi-card" style="border-left: 4px solid #3b82f6;">
+                <div class="kpi-icon">🤖</div>
+                <div class="kpi-info"><span>Pronto dado pelo Restaurantes</span><strong id="kpi-raspagem">0</strong></div>
+            </div>
+            <div class="kpi-card" style="border-left: 4px solid #8b5cf6;">
+                <div class="kpi-icon">⏱️</div>
+                <div class="kpi-info"><span>Tempo Médio de Preparo e despacho do Mc Donald's</span><strong id="kpi-media-mc">0 min</strong></div>
+            </div>
+            <div class="kpi-card" style="border-left: 4px solid #ef4444;">
+                <div class="kpi-icon">🏃‍♂️</div>
+                <div class="kpi-info"><span>Média de Descida (TRM5)</span><strong id="kpi-media-trm5">0 min</strong></div>
+            </div>
+        </div>
+
+        <div class="analytics-row">
+            <div class="chart-box">
+                <span style="font-weight: 600; color: #94a3b8; margin-bottom: 20px;">EFICIÊNCIA COLETAS MCDONALD'S</span>
+                <div style="display: flex; align-items: center; gap: 40px; width: 100%; justify-content: center;">
+                    <div style="text-align: center;">
+                        <span style="font-size: 12px; color: #64748b; font-weight: bold;">TOTAL COLETADO</span>
+                        <div id="mc-total-digital" class="counter-digital">0</div>
+                    </div>
+                    <div id="chartMc"></div>
+                </div>
+            </div>
+            <div class="chart-box">
+                <span style="font-weight: 600; color: #94a3b8; margin-bottom: 20px;">INDICADOR DE ESTOURO TRM5 (GERAL)</span>
+                <div id="chartTrm5"></div>
+            </div>
+        </div>
+
+        <div class="grid-tables">
+            <div class="card" style="border-top: 4px solid #f59e0b;">
+                <h2>⏳ Esperando no Hub (Méqui) <span id="count-ativos" style="color:#fbbf24">0</span></h2>
+                <table id="table-ativos"></table>
+            </div>
+            <div class="card" style="border-top: 4px solid #22c55e;">
+                <h2>✅ Saíram Dentro do Prazo (NRE15)</h2>
+                <table id="table-rapidas"></table>
+            </div>
+            <div class="card" style="border-top: 4px solid #ef4444;">
+                <h2>⚠️ Saíram com Atraso (NRE15)</h2>
+                <table id="table-lentas"></table>
+            </div>
+        </div>
+        <div class="card" style="border-top: 4px solid #ef4444; margin-top: 25px; height: auto; min-height: 120px;">
+            <h2 style="color: #ef4444;">🚨 Lojas Retendo Mensageiros Agora (TRM5 > 5 min)</h2>
+            <div id="trm5-gargalos-lista" style="display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 15px; margin-top: 15px;">
+                </div>
+        </div>
+    </div>
+    <script src="dashboard.js"></script>
+</body>
+</html>

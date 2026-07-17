@@ -1,0 +1,25 @@
+{
+  "manifest_version": 3,
+  "name": "Jarvis Operations IA",
+  "version": "2.0",
+  "description": "Assistente IA, Monitor de Rotas e Entregadores Críticos",
+  "permissions": [
+    "storage",
+    "scripting"
+  ],
+  "host_permissions": [
+    "https://jarvis.ifoodcorp.com.br/*"
+  ],
+  "content_scripts": [
+    {
+      "matches": ["https://jarvis.ifoodcorp.com.br/*"],
+      "js": ["content.js", "chat.js"] 
+    }
+  ],
+  "web_accessible_resources": [
+    {
+      "resources": ["injected.js"],
+      "matches": ["*://*/*"]
+    }
+  ]
+}

@@ -1,0 +1,165 @@
+========================================
+BASE DE CONHECIMENTO OPERACIONAL
+Orientações para o time de operação iFood Hub
+========================================
+
+----------------------------------------
+CATEGORIA: PEDIDO
+----------------------------------------
+
+SITUAÇÃO: Derrubei um pedido no chão, o que fazer?
+ORIENTAÇÃO: Volte ao restaurante e solicite a verificação do pedido. Caso esteja danificado, entre em contato com o supervisor de operação.
+
+---
+
+SITUAÇÃO: Em quais casos recebo reembolso?
+ORIENTAÇÃO: Quando a culpa não vem do restaurante. Exemplos: entregador extraviou o pedido, pedido teve erro vindo do HUB, etc. Tudo que não é responsabilidade do restaurante.
+
+---
+
+SITUAÇÃO: Pedido feito está com item faltante na loja, o que fazer?
+ORIENTAÇÃO: Verificar se o pedido será feito pela loja. Se sim, solicitar que a loja abra uma ocorrência (#) e orientar o mensageiro a retirar e levar ao Hub. Atenção: o Hub só abre # quando o erro for interno — em casos de exceção, consulte o supervisor primeiro.
+
+---
+
+SITUAÇÃO: Pedido não aparece para o restaurante, o que fazer?
+ORIENTAÇÃO: Passe o descritivo completo do pedido para a loja e verifique se ele será preparado.
+
+---
+
+SITUAÇÃO: Pedido duplicado, o que fazer?
+ORIENTAÇÃO: Orientar a loja sobre a duplicação. Se dois pedidos idênticos constarem no sistema, ir até a loja e solicitar o cancelamento de um deles. Atenção: o cliente pode ter feito dois pedidos intencionalmente (promoção, etc.). Avaliar com cuidado antes de solicitar cancelamento.
+
+---
+
+SITUAÇÃO: Pedido está há muito tempo atrasado, o que fazer?
+ORIENTAÇÃO: Solicitar orientação dos entregadores para verificar o status e a localização do pedido.
+
+---
+
+----------------------------------------
+CATEGORIA: SISTEMA / TECNOLOGIA
+----------------------------------------
+
+SITUAÇÃO: Meu Jarvis não quer conectar, o que fazer?
+ORIENTAÇÃO: Verifique qual é o problema: se é de internet ou sistêmico. Entre em contato com o outro hub para ver se ele também está com o mesmo problema.
+
+---
+
+SITUAÇÃO: Restaurante afirma que já mandou o pedido, mas ainda aparece para ser coletado no Jarvis. O que fazer?
+ORIENTAÇÃO: Revisar a operação para identificar de onde vem o erro (Hub ou restaurante). Verificar se o pedido foi coletado fisicamente mas não registrado no app, e checar se não está na bag do mensageiro.
+
+---
+
+SITUAÇÃO: Celular com internet ruim, o que fazer?
+ORIENTAÇÃO: Reinicie o Wi-Fi ou os dados móveis, verifique a intensidade do sinal, feche aplicativos em segundo plano e tente alternar entre Wi-Fi e dados móveis. Se não resolver, entre em contato com o supervisor.
+
+---
+
+SITUAÇÃO: Restaurante não está imprimindo nota para o pedido, o que fazer?
+ORIENTAÇÃO:
+1. Reinicie o Gestor de Pedidos do iFood e a impressora.
+2. Teste uma impressão fora do iFood para validar o hardware.
+3. Verifique se a impressora não está offline ou com fila travada.
+4. Confirme a conexão (USB ou rede).
+5. Se persistir, reinstale o gestor e o driver da impressora.
+
+---
+
+SITUAÇÃO: Por que não estou recebendo pedidos no Gestor?
+ORIENTAÇÃO: Consulte o FAQ oficial: https://portal.ifoodcorp.com.br/cases/faq/gestor-de-pedidos#gestor-de-pedidos-sem-pedidos
+
+---
+
+----------------------------------------
+CATEGORIA: RESTAURANTE
+----------------------------------------
+
+SITUAÇÃO: Quando o restaurante deve acionar o chat do iFood?
+ORIENTAÇÃO: Quando estiver com problema no gestor de pedidos ou quando um pedido não for reembolsado e o restaurante achar que deveria ser. O líder do turno deve orientar que grande parte dos problemas só o suporte pode resolver.
+
+---
+
+SITUAÇÃO: Por que o restaurante NÃO deve dar o pedido como pronto antes da hora?
+ORIENTAÇÃO: O pedido deve ser marcado como pronto somente quando estiver disponível para coleta. Isso é essencial para a análise correta da operação e do desempenho da loja.
+
+---
+
+SITUAÇÃO: Restaurante está com funcionário a menos, como lidar?
+ORIENTAÇÃO: Registrar no relatório e monitorar o restaurante caso a demanda cresça. Se necessário, o líder deve ir até a loja verificar a gravidade e considerar o fechamento temporário.
+
+---
+
+SITUAÇÃO: Como orientar o restaurante a abrir uma ocorrência (#)?
+ORIENTAÇÃO: Consulte o passo a passo completo: https://docs.google.com/presentation/d/1ihzqbc8kf30QuOh8N4eyn7hvxMytMnPX2RR_xpNKOnY/edit
+
+---
+
+SITUAÇÃO: Restaurante está fechado fisicamente, mas existe um pedido na tela. O que fazer?
+ORIENTAÇÃO:
+- Cenário 1 (pedido já alocado): informe o entregador e oriente-o a acionar o suporte do iFood.
+- Cenário 2 (pedido não alocado): escale para o supervisor para resolução.
+
+---
+
+SITUAÇÃO: Como fecho minha loja no Gestor?
+ORIENTAÇÃO: Consulte o passo a passo oficial: https://portal.ifoodcorp.com.br/cases/faq/gestor-de-pedidos#gestor-de-pedidos-fechar-loja
+
+---
+
+SITUAÇÃO: Restaurante está dando pedido como pronto antes da hora, o que fazer?
+ORIENTAÇÃO: Orientar o restaurante a marcar o pedido como pronto somente quando estiver disponível para coleta pelos mensageiros.
+
+---
+
+----------------------------------------
+CATEGORIA: ENTREGADOR / ÁREA DE ENTREGA
+----------------------------------------
+
+SITUAÇÃO: Para que serve a Entrega Fácil? Como solicito?
+ORIENTAÇÃO: Consulte a documentação completa: https://docs.google.com/presentation/d/1ihzqbc8kf30QuOh8N4eyn7hvxMytMnPX2RR_xpNKOnY/edit
+
+---
+
+SITUAÇÃO: Por que minha loja aparece com a área de entrega reduzida?
+ORIENTAÇÃO: Quando há poucos entregadores disponíveis (por alta demanda, chuva, etc.), o iFood reduz a área de entrega automaticamente para evitar impactos na operação — até que mais entregadores estejam disponíveis e a situação se estabilize.
+
+---
+
+----------------------------------------
+CATEGORIA: CANCELAMENTO
+----------------------------------------
+
+SITUAÇÃO: Qual é o prazo para contestar um cancelamento?
+ORIENTAÇÃO: Consulte as regras e prazos: https://docs.google.com/presentation/d/1ihzqbc8kf30QuOh8N4eyn7hvxMytMnPX2RR_xpNKOnY/edit
+
+---
+
+SITUAÇÃO: Como eu cancelo um pedido?
+ORIENTAÇÃO: Consulte o passo a passo na página 14 do material: https://docs.google.com/presentation/d/1ihzqbc8kf30QuOh8N4eyn7hvxMytMnPX2RR_xpNKOnY/edit
+
+---
+
+SITUAÇÃO: Quem pode cancelar um pedido durante a entrega?
+ORIENTAÇÃO: O cliente ou o restaurante.
+
+---
+
+SITUAÇÃO: O restaurante quer cancelar um pedido, o que fazer?
+ORIENTAÇÃO: Siga o fluxo da jornada de cancelamento: https://portal.ifoodcorp.com.br/cases/faq/jornada-do-cancelamento#jornada-do-cancelamento-como-cancelar
+
+---
+
+----------------------------------------
+CATEGORIA: CRISE NA OPERAÇÃO
+----------------------------------------
+
+SITUAÇÃO: Situação de crise na operação, o que fazer?
+ORIENTAÇÃO: Acesse imediatamente o protocolo de crise: https://docs.google.com/presentation/d/1E34bPuRfvR3KA-DBfiFp4shndfObTbo2Yy_wImOa0n8/edit
+
+---
+
+========================================
+FIM DA BASE DE CONHECIMENTO
+========================================
+

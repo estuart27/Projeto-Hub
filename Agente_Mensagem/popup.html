@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Assistente Formal AI</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            width: 320px;
+            margin: 0;
+            padding: 15px;
+            background-color: #f0f2f5;
+            color: #111b21;
+        }
+        h2 {
+            font-size: 16px;
+            margin-top: 0;
+            margin-bottom: 15px;
+            color: #005c4b;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .config-box {
+            background: #fff;
+            padding: 12px;
+            border-radius: 8px;
+            margin-bottom: 15px;
+            border: 1px solid #d1d7db;
+            display: none;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+        }
+        input[type="text"], textarea {
+            width: 100%;
+            box-sizing: border-box;
+            padding: 10px;
+            border: 1px solid #d1d7db;
+            border-radius: 8px;
+            margin-bottom: 10px;
+            font-family: inherit;
+            resize: vertical;
+            font-size: 13px;
+        }
+        input[type="text"]:focus, textarea:focus {
+            outline: none;
+            border-color: #005c4b;
+            box-shadow: 0 0 0 2px rgba(0, 92, 75, 0.2);
+        }
+        textarea#instrucao { height: 70px; }
+        textarea#resultado {
+            height: 130px;
+            background-color: #e8f0fe;
+            border-color: #1a73e8;
+            color: #111b21;
+        }
+        button {
+            background-color: #005c4b;
+            color: white;
+            border: none;
+            padding: 10px 15px;
+            width: 100%;
+            border-radius: 8px;
+            font-size: 14px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 5px;
+        }
+        button:hover {
+            background-color: #004538;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+        }
+        button:disabled {
+            background-color: #8faea8;
+            cursor: not-allowed;
+            box-shadow: none;
+        }
+        .btn-secundario {
+            background-color: #fff;
+            color: #005c4b;
+            border: 1px solid #005c4b;
+            margin-top: 8px;
+        }
+        .btn-secundario:hover { background-color: #f0f2f5; }
+        #status {
+            font-size: 12px;
+            color: #54656f;
+            text-align: center;
+            margin-top: 10px;
+            min-height: 16px;
+            font-weight: 500;
+        }
+        .label {
+            font-size: 12px;
+            font-weight: bold;
+            color: #54656f;
+            margin-bottom: 6px;
+            display: block;
+        }
+    </style>
+</head>
+<body>
+    <h2>👔 Assistente Formal AI</h2>
+    
+    <div id="config-box" class="config-box">
+        <label class="label" for="api-key">Chave da API (Gemini):</label>
+        <input type="text" id="api-key" placeholder="Cole sua chave aqui...">
+        <button id="btn-salvar-chave">Salvar Chave</button>
+    </div>
+
+    <div id="app-area">
+        <label class="label" for="instrucao">O que você quer dizer? (Opcional)</label>
+        <textarea id="instrucao" placeholder="Ex: Diz que o sistema caiu e só consigo enviar o relatório amanhã..."></textarea>
+        
+        <button id="btn-gerar">📷 Ler Tela e Gerar Mensagem</button>
+        <div id="status"></div>
+
+        <div id="resultado-area" style="display: none; margin-top: 15px;">
+            <label class="label" for="resultado">Mensagem Formal Sugerida:</label>
+            <textarea id="resultado" readonly></textarea>
+            <button id="btn-copiar" class="btn-secundario">📋 Copiar Mensagem</button>
+        </div>
+    </div>
+
+    <!-- REFERÊNCIA AO ARQUIVO JS EXTERNO (OBRIGATÓRIO PARA FUNCIONAR) -->
+    <script src="popup.js"></script>
+</body>
+</html>
